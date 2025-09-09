@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Carousel</title>
+  <style>
+    /* Carousel container */
+    .carousel {
+      max-width: 500px;
+      margin: 40px auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Images inside carousel */
+    .carousel img {
+      width: 100%;
+      display: none;
+    }
+
+    .carousel img.active {
+      display: block;
+    }
+
+    /* Navigation buttons */
+    .prev, .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      border-radius: 50%;
+      font-size: 18px;
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+  </style>
+</head>
+<body>
+
+  <h1 style="text-align:center;">Image Carousel Example</h1>
+
+  <div class="carousel">
+    <img src="assets/IMG20230709113324.jpg" class="active">
+    <img src="assets/IMG20230709113324~2.jpg">
+    <img src="assets/Screenshot_20221228-193737.jpg">
+
+    <!-- Buttons -->
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+  </div>
+
+  <script>
+    let images = document.querySelectorAll('.carousel img');
+    let currentIndex = 0;
+
+    function showImage(index) {
+      images.forEach(img => img.classList.remove('active'));
+      images[index].classList.add('active');
+    }
+
+    document.querySelector('.next').addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % images.length;
+      showImage(currentIndex);
+    });
+
+    document.querySelector('.prev').addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      showImage(currentIndex);
+    });
+
+    // Optional: auto-play every 3 seconds
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % images.length;
+      showImage(currentIndex);
+    }, 3000);
+  </script>
+
+</body>
+</html>
+
+<!-- 
+Good question — in your code, the part that makes the images change automatically is this section at the bottom:
+
+// Optional: auto-play every 3 seconds
+setInterval(() => {
+  currentIndex = (currentIndex + 1) % images.length;
+  showImage(currentIndex);
+}, 3000);
+
+
+Here’s what it does step by step:
+
+🔎 Breaking It Down
+
+setInterval(...)
+This is a JavaScript function that runs some code repeatedly after a given amount of time.
+
+In this case, the code runs every 3000 milliseconds (3 seconds).
+
+currentIndex = (currentIndex + 1) % images.length;
+
+currentIndex keeps track of which image is currently being shown.
+
+currentIndex + 1 moves to the next image.
+
+% images.length makes sure we go back to the first image when we reach the last one (looping effect).
+
+showImage(currentIndex);
+
+This function hides all images and then shows the one at currentIndex.
+
+That’s why you see a smooth switch every 3 seconds. -->

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fetch API Example</title>
+</head>
+<body>
+  <h1>Impact of API</h1>
+  <ul id="userList"></ul>
+
+  <script>
+    let apiURL = "https://jsonplaceholder.typicode.com/users";
+
+    fetch(apiURL)
+      .then(response => response.json())
+      .then(data => {
+        console.log(data); // See full data in console
+
+        // Display the data in the page
+        let list = document.getElementById("userList");
+        data.forEach(user => {
+          let li = document.createElement("li");
+          li.textContent = user.name + " (" + user.email + ")";
+          list.appendChild(li);
+        });
+      })
+      .catch(error => console.error("Error fetching data:", error));
+  </script>
+</body>
+</html>

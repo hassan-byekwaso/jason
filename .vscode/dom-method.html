@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM Methods Demo</title>
+</head>
+<body>
+  <h1 id="page-title">DOM Methods Example</h1>
+
+  <!-- For getElementsByClassName -->
+  <p class="greeting">Hello</p>
+  <p class="greeting">Hi there</p>
+
+  <!-- For getElementsByTagName -->
+  <p>First paragraph</p>
+  <p>Second paragraph</p>
+
+  <!-- For querySelector & querySelectorAll -->
+  <div class="container">
+    <p class="test">Paragraph 1 inside container</p>
+    <p class="test">Paragraph 2 inside container</p>
+  </div>
+
+  <script>
+    // 1. getElementById
+    let title = document.getElementById("page-title");
+    console.log("getElementById:", title.textContent);
+
+    // 2. getElementsByClassName
+    let greetings = document.getElementsByClassName("greeting");
+    console.log("getElementsByClassName (first):", greetings[0].textContent);
+    console.log("getElementsByClassName (second):", greetings[1].textContent);
+
+    // 3. getElementsByTagName
+    let allParagraphs = document.getElementsByTagName("p");
+    console.log("getElementsByTagName (total count):", allParagraphs.length);
+    console.log("getElementsByTagName (third paragraph):", allParagraphs[2].textContent);
+
+    // 4. querySelector (first match)
+    let firstTest = document.querySelector(".test");
+    console.log("querySelector (first .test):", firstTest.textContent);
+
+    // 5. querySelectorAll (all matches)
+    let allTests = document.querySelectorAll(".test");
+    console.log("querySelectorAll results:");
+    allTests.forEach((el, index) => console.log(` Test ${index + 1}:`, el.textContent));
+  </script>
+</body>
+</html>

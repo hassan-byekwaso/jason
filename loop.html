@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Loops</title>
+</head>
+<body>
+  <h1>JavaScript Loops Example</h1>
+  <pre id="output"></pre>
+
+  <script>
+    let output = "";
+
+    // 1. for loop
+    output += "=== for loop ===\n";
+    for (let i = 1; i <= 5; i++) {
+      output += "Number: " + i + "\n";
+    }
+
+    // 2. while loop
+    output += "\n=== while loop ===\n";
+    let i = 1;
+    while (i <= 5) {
+      output += "While number: " + i + "\n";
+      i++;
+    }
+
+    // 3. do...while loop
+    output += "\n=== do...while loop ===\n";
+    i = 1;
+    do {
+      output += "Do...While number: " + i + "\n";
+      i++;
+    } while (i <= 5);
+
+    // 4. for...of loop (array)
+    output += "\n=== for...of loop ===\n";
+    const fruits = ["apple", "banana", "mango"];
+    for (const fruit of fruits) {
+      output += fruit + "\n";
+    }
+
+    // 5. for...in loop (object)
+    output += "\n=== for...in loop ===\n";
+    const person = {name: "Hassan", age: 22, city: "Nairobi"};
+    for (const key in person) {
+      output += key + ": " + person[key] + "\n";
+    }
+
+    // Show results on page
+    document.getElementById("output").textContent = output;
+  </script>
+</body>
+</html>

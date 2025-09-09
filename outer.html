@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outer Example</title>
+</head>
+<body>
+  <h1>Greeting Example</h1>
+
+  <!-- Input box -->
+  <input type="text" id="nameInput" placeholder="Type your name">
+
+  <!-- Paragraph to display greeting -->
+  <p id="greeting"></p>
+
+  <!-- JavaScript -->
+  <script>
+    // Get the input element
+    let input = document.getElementById("nameInput");
+    
+    // Listen for typing in the input box
+    input.addEventListener("input", function () {
+      document.getElementById("greeting").textContent =
+        "Hello, " + input.value;
+    });
+  </script>
+</body>
+</html>

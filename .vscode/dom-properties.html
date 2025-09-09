@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM Properties Demo</title>
+</head>
+<body>
+  <h1 id="title">Original Title</h1>
+  <p id="text">This is <b>original</b> text.</p>
+  <input type="text" id="myInput" value="Type here">
+  <br><br>
+  <img id="myImg" src="https://via.placeholder.com/100" alt="Placeholder">
+  <br><br>
+  <a id="myLink" href="https://example.com">Visit Example</a>
+
+  <script>
+    // innerHTML
+    console.log("innerHTML:", document.getElementById("text").innerHTML);
+
+    // textContent
+    console.log("textContent:", document.getElementById("text").textContent);
+
+    // value
+    console.log("value:", document.getElementById("myInput").value);
+
+    // src
+    console.log("src:", document.getElementById("myImg").src);
+
+    // href
+    console.log("href:", document.getElementById("myLink").href);
+
+    // style
+    document.getElementById("title").style.color = "blue";
+
+    // id and className
+    console.log("id:", document.getElementById("title").id);
+    document.getElementById("title").className = "highlighted";
+    console.log("className:", document.getElementById("title").className);
+  </script>
+</body>
+</html>

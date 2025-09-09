@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>arrays on functions</title>
+</head>
+<body>
+    <h1>Objects with an Array Inside and How to Access the Value</h1>
+
+<script>
+    let person = {
+        name: "hassan",
+        age: 25,
+        city: "newyork",
+        hobbies: ["reading", "coding", "gaming"]
+    };
+
+    // Access the array correctly
+    console.log(person.hobbies);       // Logs: ["reading","coding","gaming"]
+    console.log(person.hobbies[0]);    // Logs: "reading"
+    console.log(person.hobbies[1]);    // Logs: "coding"
+    console.log(person.hobbies[2]);    // Logs: "gaming"
+</script>
+
+</body>
+</html>
